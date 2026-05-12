@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .form-card {
+        max-width: 600px; /* Трохи ширше для зручності заповнення */
+        margin: 40px auto;
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .form-card h1 {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #333;
+        font-size: 26px;
+    }
+
+    /* Стилізація абзаців Django */
+    .form-card p {
+        margin-bottom: 20px;
+    }
+
+    .form-card label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #444;
+    }
+
+    /* Поля вводу, селекти та текстові області */
+    .form-card input, 
+    .form-card select, 
+    .form-card textarea {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #f0f0f0;
+        border-radius: 10px;
+        font-size: 16px;
+        transition: all 0.3s ease;
+        box-sizing: border-box;
+    }
+
+    .form-card input:focus, 
+    .form-card select:focus {
+        outline: none;
+        border-color: var(--primary-green);
+        background-color: #f9fffb;
+    }
+
+    /* Окремий стиль для поля завантаження файлу */
+    .form-card input[type="file"] {
+        padding: 10px;
+        border: 2px dashed #ccc;
+        background: #fafafa;
+        cursor: pointer;
+    }
+
+    /* Кнопка збереження */
+    .btn-save {
+        width: 100%;
+        background: var(--primary-green);
+        color: white;
+        border: none;
+        padding: 15px;
+        border-radius: 10px;
+        font-size: 18px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s ease;
+        margin-top: 10px;
+    }
+
+    .btn-save:hover {
+        background: var(--dark-green);
+    }
+
+    .back-link {
+        display: block;
+        text-align: center;
+        margin-top: 20px;
+        color: #777;
+        text-decoration: none;
+        font-size: 14px;
+    }
+
+    .back-link:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<div class="form-card">
+    <h1>
+        {% if edit_mode %} Редагувати транспорт {% else %} Додати транспорт до флоту {% endif %}
+    </h1>
+
+    <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        {{ form.as_p }}
+        
+        <button type="submit" class="btn-save">
+            {% if edit_mode %} Зберегти зміни {% else %} Додати у флот {% endif %}
+        </button>
+    </form>
+
+    <a href="{% url 'my_vehicles' %}" class="back-link">← Скасувати та повернутися</a>
+</div>
+{% endblock %}

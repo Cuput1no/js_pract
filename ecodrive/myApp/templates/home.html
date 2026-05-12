@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <style>
+        /* Стиль обгортки пошуку */
+        .search-wrapper {
+            max-width: 500px;
+            margin: 0 auto 40px; /* 0 зверху, авто по боках, 40px знизу до карток */
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            height: 45px; /* Трохи зменшив висоту для компактності */
+            border-radius: 25px;
+            padding-left: 45px;
+            border: 1px solid #eee; /* Додав тонку рамку */
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary-green);
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.2);
+        }
+
+        .search-icon {
+            position: absolute;
+            top: 50%;
+            left: 18px;
+            transform: translateY(-50%);
+            color: #bbb;
+            pointer-events: none; /* Щоб іконка не заважала клікати в інпут */
+        }
+    </style>
+
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+
+    <div style="text-align: center;">
+        <h1>Вітаємо у DriveEco</h1>
+        <p>Оберіть категорію транспорту:</p>
+    </div>
+
+    <div class="category-container">
+        <a href="{% url 'home' %}?type=scooter" class="category-card"><span class="category-icon">🛴</span><span>Самокати</span></a>
+        <a href="{% url 'home' %}?type=bike" class="category-card"><span class="category-icon">🚲</span><span>Велосипеди</span></a>
+        <a href="{% url 'home' %}?type=hiroscutter" class="category-card"><span class="category-icon">🛹</span><span>Гіроскутери</span></a>
+        <a href="{% url 'home' %}?type=monowheel" class="category-card"><span class="category-icon">🎡</span><span>Моноколеса</span></a>
+        <a href="{% url 'home' %}?type=other" class="category-card"><span class="category-icon">🛠️</span><span>Інше</span></a>
+    </div>
+
+    <hr style="margin: 40px 0; border: 0; border-top: 1px solid #eee;">
+
+    <div style="text-align: center; margin-bottom: 40px;">
+        <h2>DriveEco: Знайди свій транспорт</h2>
+    </div>
+
+    <form action="" method="get" class="search-wrapper">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" name="q" class="search-input" placeholder="Пошук за назвою..." value="{{ request.GET.q }}">
+    </form>
+
+    
+    {% for category_key, vehicles in categorized_vehicles.items %}
+        <section class="category-section" style="margin-bottom: 50px;">
+            <h2 style="border-left: 5px solid var(--primary-green); padding-left: 15px; margin-bottom: 20px;">
+                {{ vehicles.0.get_vehicle_type_display }}
+            </h2>
+
+            <div class="vehicle-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px;">
+                {% for item in vehicles %}
+                    <div class="vehicle-card" style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.05); transition: 0.3s;">
+                        {% if item.image %}
+                            <div style="height: 180px; overflow: hidden;">
+                                <img src="{{ item.image.url }}" style="width: 100%; height: 100%; object-fit: cover;">
+                            </div>
+                        {% else %}
+                            <div style="height: 180px; background: #eee; display: flex; align-items: center; justify-content: center; color: #aaa;">Фото відсутнє</div>
+                        {% endif %}
+
+                        <div style="padding: 15px;">
+                            <h3 style="margin: 0 0 10px 0; font-size: 18px;">{{ item.title }}</h3>
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span style="color: var(--primary-green); font-weight: bold;">{{ item.price_per_hour }} грн/год</span>
+                                <small style="color: #777;">🔋 {{ item.battery_capacity }} mAh</small>
+                            </div>
+                            <p style="font-size: 12px; color: #999; margin-top: 10px;">Власник: {{ item.owner.username }}</p>
+                            
+                            <a href="{% url 'details_transport' item.pk %}" class="btn-rent" style="display: block; text-align: center; background: #eee; padding: 8px; margin-top: 10px; border-radius: 6px; text-decoration: none; color: #333; font-weight: bold;">Детальніше</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+    {% empty %}
+        <p style="text-align: center; color: #777;">На жаль, зараз немає доступного транспорту.</p>
+    {% endfor %}
+
+{% endblock %}

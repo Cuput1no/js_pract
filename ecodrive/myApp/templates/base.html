@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}DriveEco{% endblock %}</title>
+    <style>
+        :root {
+            --primary-green: #2ecc71;
+            --dark-green: #27ae60;
+            --yt-dark: #282828;
+            --yt-gray: #3f3f3f;
+            --light-bg: #f4f7f6;
+        }
+
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: var(--light-bg); margin: 0; padding: 0; }
+        
+        /* Навігація */
+        header { background: white; padding: 10px 40px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; }
+        .logo a { color: var(--primary-green); text-decoration: none; font-size: 24px; font-weight: bold; }
+        nav ul { list-style: none; display: flex; gap: 20px; align-items: center; margin: 0; padding: 0; }
+        nav a { text-decoration: none; color: #333; font-weight: 500; }
+
+        /* Контейнер для контенту */
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; min-height: 80vh; }
+
+        /* Стилі для категорій (будуть на головній) */
+        .category-container { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 40px; }
+        .category-card { text-decoration: none; color: #333; background: white; padding: 20px; width: 130px; border-radius: 15px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.05); transition: 0.3s; }
+        .category-card:hover { transform: translateY(-5px); border-color: var(--primary-green); box-shadow: 0 6px 15px rgba(0,0,0,0.1); }
+        .category-icon { font-size: 35px; display: block; margin-bottom: 10px; }
+
+        /* Стилі для профілю (перенесено з твого коду) */
+        .profile-card { background: white; max-width: 500px; margin: 0 auto; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); overflow: hidden; }
+        .profile-header { background: linear-gradient(135deg, var(--primary-green), var(--dark-green)); padding: 30px; text-align: center; color: white; }
+        .avatar-main { width: 80px; height: 80px; background: rgba(255,255,255,0.2); border: 3px solid white; border-radius: 50%; margin: 0 auto 15px; display: flex; justify-content: center; align-items: center; font-size: 30px; font-weight: bold; }
+        
+        footer { text-align: center; padding: 20px; color: #777; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo"><a href="{% url 'home' %}">DriveEco</a></div>
+        <nav>
+            <ul>
+                {% if user.is_authenticated %}
+                    <li><a href="{% url 'my_vehicles' %}">Мій транспорт</a></li>
+                    <li><a href="{% url 'profile' %}">Профіль ({{ user.username }})</a></li>
+                    <li>
+                        <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                            {% csrf_token %}
+                            <button type="submit" style="background:none; border:1px solid #ccc; cursor:pointer; padding:5px 10px; border-radius:5px;">Вийти</button>
+                        </form>
+                    </li>
+                {% else %}
+                    <li><a href="{% url 'login' %}">Увійти</a></li>
+                    <li><a href="{% url 'register' %}">Реєстрація</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <footer>&copy; 2026 DriveEco. Всі права захищені.</footer>
+
+</body>
+</html>

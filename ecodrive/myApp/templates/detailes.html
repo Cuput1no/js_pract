@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}{{ vehicle.title }} | DriveEco{% endblock %}
+
+{% block content %}
+<style>
+    .detail-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+    .image-box img {
+        width: 100%;
+        border-radius: 15px;
+        object-fit: cover;
+    }
+    .info-box h1 { margin-top: 0; color: #333; }
+    .price-tag {
+        font-size: 24px;
+        color: var(--primary-green);
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+    .specs {
+        background: #f9f9f9;
+        padding: 20px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+    }
+    .spec-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 5px;
+    }
+    .owner-info {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 15px;
+        border: 1px solid #eee;
+        border-radius: 12px;
+    }
+    .btn-rent-now {
+        display: block;
+        text-align: center;
+        background: var(--primary-green);
+        color: white;
+        padding: 15px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 18px;
+        margin-top: 20px;
+    }
+    @media (max-width: 768px) {
+        .detail-container { grid-template-columns: 1fr; }
+    }
+</style>
+
+<div class="detail-container">
+    <div class="image-box">
+        {% if vehicle.image %}
+            <img src="{{ vehicle.image.url }}" alt="{{ vehicle.title }}">
+        {% else %}
+            <div style="height: 400px; background: #eee; display: flex; align-items: center; justify-content: center; border-radius: 15px; color: #aaa;">Фото відсутнє</div>
+        {% endif %}
+    </div>
+
+    <div class="info-box">
+        <span style="color: #777; text-transform: uppercase; font-size: 12px; font-weight: bold;">
+            {{ vehicle.get_vehicle_type_display }}
+        </span>
+        <h1>{{ vehicle.title }}</h1>
+        <div class="price-tag">{{ vehicle.price_per_hour }} грн / год</div>
+
+        <div class="specs">
+            <h3>Характеристики</h3>
+            <div class="spec-item">
+                <span>Ємність батареї</span>
+                <strong>{{ vehicle.battery_capacity }} mAh</strong>
+            </div>
+            <div class="spec-item">
+                <span>Тип транспорту</span>
+                <strong>{{ vehicle.get_vehicle_type_display }}</strong>
+            </div>
+        </div>
+
+        <div class="owner-info">
+            <div style="width: 40px; height: 40px; background: #7e57c2; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;">
+                {{ vehicle.owner.username|slice:":1"|upper }}
+            </div>
+            <div>
+                <small style="color: #777;">Власник:</small><br>
+                <strong>{{ vehicle.owner.username }}</strong>
+            </div>
+        </div>
+
+        <p><strong>Локація:</strong> 
+            <a href="{{ vehicle.map_url }}" target="_blank" style="color: #4285F4; text-decoration: none;">
+                📍 Відкрити в Google Maps
+            </a>
+        </p>
+
+        <a href="tel:{{ vehicle.owner.phone_number }}" class="btn-rent-now">Зв'язатися з власником</a>
+        <a href="{% url 'home' %}" style="display: block; text-align: center; margin-top: 15px; color: #777; text-decoration: none;">← Повернутися до пошуку</a>
+    </div>
+</div>
+{% endblock %}

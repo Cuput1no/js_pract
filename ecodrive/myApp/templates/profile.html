@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="profile-card">
+    <div class="profile-header">
+        <div class="avatar-main">{{ user.username|slice:":1" }}</div>
+        <h1>{{ user.username }}</h1>
+        <p>Учасник з {{ user.date_joined|date:"M Y" }}</p>
+    </div>
+    <div style="padding: 30px;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+            <div style="background: #f9f9f9; padding: 15px; text-align: center; border-radius: 10px;">
+                <span style="display:block; font-size: 20px; font-weight: bold; color: var(--primary-green);">{{ vehicles_count }}</span>
+                <small style="color: #777;">Транспорту</small>
+            </div>
+            <div style="background: #f9f9f9; padding: 15px; text-align: center; border-radius: 10px;">
+                <span style="display:block; font-size: 20px; font-weight: bold; color: var(--primary-green);">Активний</span>
+                <small style="color: #777;">Статус</small>
+            </div>
+        </div>
+        <p><strong>Email:</strong> {{ user.email|default:"Не вказано" }}</p>
+        <p><strong>Повне ім'я:</strong> {{ user.get_full_name|default:user.username }}</p>
+        <p><strong>Дата реєстрації:</strong> {{ user.date_joined|date:"d M Y" }}</p>
+        <p><strong>Номер телефону:</strong> {{ user.phone_number|default:"Не вказано" }}</p>
+        <a href="{% url 'my_vehicles' %}" style="display:block; text-align:center; background: var(--primary-green); color:white; padding: 12px; border-radius: 10px; text-decoration:none; font-weight:bold;">Керувати флотом</a>
+    </div>
+</div>
+{% endblock %}

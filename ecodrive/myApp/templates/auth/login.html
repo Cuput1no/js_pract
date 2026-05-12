@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    /* Контейнер форми */
+    .auth-card {
+        max-width: 400px;
+        margin: 60px auto;
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        text-align: center;
+    }
+
+    .auth-card h2 {
+        margin-bottom: 30px;
+        color: #333;
+        font-size: 24px;
+        font-weight: 700;
+    }
+
+    /* Стилізація стандартних полів Django (form.as_p) */
+    .auth-card p {
+        text-align: left;
+        margin-bottom: 20px;
+    }
+
+    .auth-card label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 14px;
+        color: #666;
+        font-weight: 500;
+    }
+
+    .auth-card input {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #f0f0f0;
+        border-radius: 10px;
+        font-size: 16px;
+        transition: all 0.3s ease;
+        box-sizing: border-box; /* Важливо, щоб padding не розширював поле */
+    }
+
+    .auth-card input:focus {
+        outline: none;
+        border-color: var(--primary-green);
+        background-color: #f9fffb;
+    }
+
+    /* Кнопка */
+    .btn-auth {
+        width: 100%;
+        background: var(--primary-green);
+        color: white;
+        border: none;
+        padding: 14px;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s ease;
+        margin-top: 10px;
+    }
+
+    .btn-auth:hover {
+        background: var(--dark-green);
+    }
+
+    /* Посилання знизу */
+    .auth-footer {
+        margin-top: 25px;
+        font-size: 14px;
+        color: #777;
+    }
+
+    .auth-footer a {
+        color: var(--primary-green);
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .auth-footer a:hover {
+        text-decoration: underline;
+    }
+
+    /* Помилки форми */
+    .errorlist {
+        color: #e74c3c;
+        list-style: none;
+        padding: 0;
+        font-size: 13px;
+        margin-bottom: 15px;
+        text-align: left;
+    }
+</style>
+
+<div class="auth-card">
+    <h2>Вхід у DriveEco</h2>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        {# Виводимо помилки, якщо вони є #}
+        {% if form.errors %}
+            <div class="error-box">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        {{ form.as_p }}
+        
+        <button type="submit" class="btn-auth">Увійти</button>
+    </form>
+
+    <div class="auth-footer">
+        Немає акаунта? <a href="{% url 'register' %}">Зареєструватися</a>
+    </div>
+</div>
+{% endblock %}

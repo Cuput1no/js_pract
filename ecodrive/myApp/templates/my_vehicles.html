@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .my-vehicles-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+    .btn-add {
+        background-color: var(--primary-green);
+        color: white;
+        padding: 12px 20px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .btn-add:hover { background-color: var(--dark-green); }
+
+    /* Сітка карток */
+    .vehicles-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 25px;
+    }
+
+    .vehicle-item {
+        background: white;
+        border-radius: 15px;
+        padding: 20px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        display: flex;
+        flex-direction: column;
+        transition: 0.3s;
+    }
+
+    .vehicle-item:hover { transform: translateY(-5px); }
+
+    .vehicle-img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-bottom: 15px;
+    }
+
+    .no-img {
+        width: 100%;
+        height: 180px;
+        background: #f0f0f0;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #aaa;
+        margin-bottom: 15px;
+    }
+
+    .vehicle-info h3 { margin: 0 0 10px 0; color: #333; }
+    .vehicle-meta { color: #666; font-size: 14px; line-height: 1.6; flex-grow: 1; }
+
+    /* Кнопки дій */
+    .vehicle-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 20px;
+        padding-top: 15px;
+        border-top: 1px solid #eee;
+    }
+
+    .btn-edit {
+        background: #f0f0f0;
+        color: #333;
+        text-align: center;
+        padding: 8px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .btn-delete {
+        background: #fff0f0;
+        color: #e74c3c;
+        border: none;
+        padding: 8px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 600;
+        transition: 0.2s;
+    }
+
+    .btn-delete:hover { background: #ffe0e0; }
+</style>
+
+<div class="my-vehicles-header">
+    <h1>Мій транспорт в оренді</h1>
+    <a href="{% url 'add_transport' %}" class="btn-add">+ Додати новий</a>
+</div>
+
+{% if vehicles %}
+    <div class="vehicles-list">
+        {% for item in vehicles %}
+            <div class="vehicle-item">
+                {% if item.image %}
+                    <img src="{{ item.image.url }}" class="vehicle-img" alt="{{ item.title }}">
+                {% else %}
+                    <div class="no-img">Фото відсутнє</div>
+                {% endif %}
+
+                <div class="vehicle-info">
+                    <h3>{{ item.title }}</h3>
+                    <div class="vehicle-meta">
+                        <strong>Тип:</strong> {{ item.get_vehicle_type_display }} <br>
+                        <strong>Ціна:</strong> {{ item.price_per_hour }} грн/год <br>
+                        <strong>Батарея:</strong> {{ item.battery_capacity }} mAh
+                    </div>
+                </div>
+
+                <div class="vehicle-actions">
+                    <a href="{% url 'edit_transport' item.pk %}" class="btn-edit">✏️ Редагувати</a>
+                    
+                    <form action="{% url 'delete_transport' item.pk %}" method="post" style="display:contents;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-delete" onclick="return confirm('Ви впевнені, що хочете видалити {{ item.title }}?')">
+                            🗑️ Видалити
+                        </button>
+                    </form>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div style="text-align: center; padding: 50px; background: white; border-radius: 20px;">
+        <p style="color: #777; font-size: 18px;">У вас поки немає доданого транспорту.</p>
+        <a href="{% url 'add_transport' %}" style="color: var(--primary-green); font-weight: bold;">Додати свій перший самокат чи велосипед</a>
+    </div>
+{% endif %}
+
+<div style="margin-top: 30px; text-align: center;">
+    <a href="{% url 'home' %}" style="color: #777; text-decoration: none;">← На головну</a>
+</div>
+
+{% endblock %}
